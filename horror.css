@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Cinzel:wght@600&display=swap');
+
+:root{
+  --bg:#070709;
+  --paper:#f6efe6;
+  --ink:#1d0b0b;
+  --blood:#8b0000;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Special Elite', monospace;
+  background:#0b0b0d;
+  color:var(--paper);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+
+.stage{width:100%;max-width:780px}
+.card{
+  background: rgba(0,0,0,0.15);
+  border-radius:18px;
+  padding:36px;
+  text-align:center;
+  position:relative;
+}
+
+.title{font-family:'Cinzel', serif; margin-bottom:12px; font-size:28px;}
+
+/* Hidden checkbox */
+.toggle{display:none;}
+
+/* Envelope */
+.envelope{
+  display:block;
+  width:180px; height:110px;
+  margin:18px auto 12px;
+  background:linear-gradient(180deg,#2a0f0f 0%, #140808 70%);
+  border-radius:8px;
+  position:relative;
+  cursor:pointer;
+  animation: envelope-breathe 3s infinite;
+}
+
+.envelope::before{
+  content:'';
+  position:absolute;
+  left:22px; right:22px; top:14px;
+  border-top:64px solid rgba(0,0,0,0.18);
+  border-left:40px solid transparent;
+  border-right:40px solid transparent;
+}
+
+.seal{
+  position:absolute;
+  left:50%; top:46%;
+  transform:translate(-50%,-50%);
+  width:50px; height:50px;
+  border-radius:50%;
+  background:var(--blood);
+  color:var(--paper);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+}
+
+/* Letter hidden */
+.letter{
+  height:0; opacity:0; overflow:hidden;
+  transition: height 0.6s ease, opacity 0.6s ease;
+}
+
+.paper{
+  background: var(--paper);
+  color: var(--ink);
+  border-radius:8px;
+  padding:28px 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  transform:translateY(20px);
+  opacity:0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* Text lines */
+.line{opacity:0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease;}
+.line:nth-child(1){transition-delay:0.2s;}
+.line:nth-child(2){transition-delay:0.4s;}
+.line:nth-child(3){transition-delay:0.6s;}
+.line:nth-child(4){transition-delay:0.8s;}
+.line:nth-child(5){transition-delay:1s;}
+
+/* Envelope breathing animation */
+@keyframes envelope-breathe{
+  0%,100%{ transform:translateY(0) }
+  50%{ transform:translateY(-2px) }
+}
+
+/* When open */
+.toggle:checked + .envelope{
+  transform: translateY(-36px) rotateX(12deg) scale(0.98);
+  animation-play-state:paused;
+}
+
+.toggle:checked + .envelope + .letter{
+  height:auto; opacity:1;
+}
+
+.toggle:checked + .envelope + .letter .paper{
+  transform:translateY(0); opacity:1;
+}
+
+.toggle:checked + .envelope + .letter .line{
+  opacity:1;
+  transform:translateY(0);
+}
